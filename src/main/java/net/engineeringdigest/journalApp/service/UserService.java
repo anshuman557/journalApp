@@ -5,13 +5,16 @@ import java.util.List;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import net.engineeringdigest.journalApp.entity.User;
+import net.engineeringdigest.journalApp.enums.AuthProviderType;
 import net.engineeringdigest.journalApp.repository.UserRepository;
 import org.bson.types.ObjectId;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +37,15 @@ public class UserService {
       log.error("An error occurred while saving the user for username {}: ",user.getUsername(), e);
       return false;
     }
+  }
+
+  public User saveOAuth2User(User user) {
+    user.setRoles(Arrays.asList("USER"));
+
+    // No local password
+    user.setPassword(null);
+
+    return userRepository.save(user);
   }
 
   public void saveAdmin(User user) {
@@ -63,7 +75,4 @@ public class UserService {
   public  User findUserByUsername(String username){
     return userRepository.findByUsername(username);
   }
-
-
-
 }

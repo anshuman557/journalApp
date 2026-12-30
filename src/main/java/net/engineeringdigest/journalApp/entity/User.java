@@ -8,6 +8,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+import net.engineeringdigest.journalApp.enums.AuthProviderType;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
@@ -27,6 +28,8 @@ public class User {
  private String username;
  private String email;
  private String sentimentAnalysis;
+ private String providerId;
+ private AuthProviderType providerType;
  @NonNull
  private String password;
 
